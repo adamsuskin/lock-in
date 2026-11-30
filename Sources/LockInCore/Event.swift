@@ -11,6 +11,8 @@ public enum Event: Equatable, Sendable {
     /// The full open-focus order after the user reordered the list.
     case reordered(ids: [UUID])
     case activated(id: UUID)
+    /// The user unlocked the active focus without completing or canceling it.
+    case deactivated(id: UUID)
     case completed(id: UUID)
     case canceled(id: UUID)
 }
@@ -38,7 +40,7 @@ extension LogEntry: Codable {
     }
 
     private enum Kind: String {
-        case added, renamed, removed, reordered, activated, completed, canceled
+        case added, renamed, removed, reordered, activated, deactivated, completed, canceled
     }
 
     public init(from decoder: Decoder) throws {
@@ -64,6 +66,8 @@ extension LogEntry: Codable {
             event = .reordered(ids: try c.decode([UUID].self, forKey: .ids))
         case .activated:
             event = .activated(id: try c.decode(UUID.self, forKey: .id))
+        case .deactivated:
+            event = .deactivated(id: try c.decode(UUID.self, forKey: .id))
         case .completed:
             event = .completed(id: try c.decode(UUID.self, forKey: .id))
         case .canceled:
@@ -91,6 +95,9 @@ extension LogEntry: Codable {
             try c.encode(ids, forKey: .ids)
         case let .activated(id):
             try c.encode(Kind.activated.rawValue, forKey: .type)
+            try c.encode(id, forKey: .id)
+        case let .deactivated(id):
+            try c.encode(Kind.deactivated.rawValue, forKey: .type)
             try c.encode(id, forKey: .id)
         case let .completed(id):
             try c.encode(Kind.completed.rawValue, forKey: .type)

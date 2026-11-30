@@ -125,7 +125,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func selectFocus(_ sender: NSMenuItem) {
         guard let id = sender.representedObject as? UUID else { return }
-        store.activate(id)
+        store.toggle(id)
     }
 
     @objc private func markComplete() { store.completeActive() }

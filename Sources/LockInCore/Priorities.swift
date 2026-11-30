@@ -50,6 +50,8 @@ public struct Priorities: Equatable, Sendable {
             // Anything not mentioned keeps its relative position at the end.
             result += focuses.filter { !seen.contains($0.id) }
             focuses = result
+        case let .deactivated(id):
+            if activeID == id { activeID = nil }
         case let .activated(id):
             guard focuses.contains(where: { $0.id == id }) else { return }
             activeID = id

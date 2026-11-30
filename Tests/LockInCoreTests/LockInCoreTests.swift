@@ -21,6 +21,22 @@ private func tempLog() -> EventLog {
         #expect(store.focuses.map(\.title) == ["Write docs"])
     }
 
+    @Test func selectingActiveFocusUnlocksItAndIsLogged() {
+        let log = tempLog()
+        let store = FocusStore(log: log)
+        let a = store.add(title: "A")!
+        let b = store.add(title: "B")!
+        store.toggle(a)
+        #expect(store.active?.id == a)
+        store.toggle(b)
+        #expect(store.active?.id == b)
+        store.toggle(b)
+        #expect(store.active == nil)
+        #expect(store.focuses.count == 2) // still open, just unlocked
+        #expect(log.readAll().last?.event == .deactivated(id: b))
+        #expect(FocusStore(log: log).active == nil) // survives replay
+    }
+
     @Test func cancelUnsetsActive() {
         let store = FocusStore(log: tempLog())
         store.activate(store.add(title: "A")!)
@@ -123,7 +139,7 @@ private extension Event {
     var id: UUID? {
         switch self {
         case let .added(id, _), let .renamed(id, _), .removed(let id),
-             .activated(let id), .completed(let id), .canceled(let id): id
+             .activated(let id), .deactivated(let id), .completed(let id), .canceled(let id): id
         case .reordered: nil
         }
     }

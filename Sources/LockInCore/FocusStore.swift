@@ -50,6 +50,11 @@ public final class FocusStore {
 
     public func activate(_ id: UUID) { record(.activated(id: id)) }
 
+    /// Selecting the already-active focus unlocks it; selecting any other makes it active.
+    public func toggle(_ id: UUID) {
+        record(state.activeID == id ? .deactivated(id: id) : .activated(id: id))
+    }
+
     public func completeActive() {
         guard let id = state.activeID else { return }
         record(.completed(id: id))

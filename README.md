@@ -4,7 +4,7 @@ A macOS menu bar app for tracking what you're focused on.
 
 ```
 ┌──────────────────────┐
-│ ✓ Ship the v1 draft  │  ← your priorities; click one to make it active
+│ ✓ Ship the v1 draft  │  ← your priorities; click to activate, click again to unlock
 │   Reply to Sam       │
 ├──────────────────────┤
 │ Mark Complete        │  ← acts on the active priority, then unsets it
@@ -41,6 +41,6 @@ Everything is an append-only log at
 {"ts":"2026-11-30T16:02:40.789Z","type":"completed","id":"…"}
 ```
 
-Types: `added`, `renamed`, `removed`, `reordered`, `activated`, `completed`, `canceled`.
+Types: `added`, `renamed`, `removed`, `reordered`, `activated`, `deactivated`, `completed`, `canceled`.
 Current state is never stored; it is rebuilt by replaying the log on launch.
 Completed and canceled priorities leave the menu but stay in the log forever.
